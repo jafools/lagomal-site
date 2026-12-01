@@ -1,0 +1,26 @@
+# Fails while _config.yml still holds the name or email placeholder, so a pull request to main
+# shows it before the pages go live. It only blocks a merge if this check is made required in
+# the branch protection for main.
+name: Placeholder check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  placeholders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No name or email placeholder left
+        run: |
+          if grep -rnE --exclude-dir=.git 'SAKNA[S]' .; then
+            echo "::error::Fill in controller_name and contact_email in _config.yml before the pages go live."
+            exit 1
+          fi
+          echo "No placeholders left."

@@ -1,0 +1,20 @@
+# Lagomål's public pages (GitHub Pages, legacy Jekyll build from main /).
+# No theme and no plugins beyond the GitHub Pages defaults.
+
+title: "Lagomål"
+lang: sv
+description: "Integritetspolicy, användarvillkor och support för appen Lagomål. Privacy policy, terms of use and support for the Lagomål app."
+
+# Project site: every internal link goes through relative_url, so this must match the repo name.
+baseurl: "/lagomal-site"
+
+# Fill these two in before the pages go live. They are the only placeholders on the site,
+# and the placeholder check in .github/workflows fails while they are still here.
+controller_name: "[NAMN SAKNAS]"
+contact_email: "[E-POST SAKNAS]"
+
+# Shown as "Senast uppdaterad / Last updated" on the privacy policy and the terms (YYYY-MM-DD).
+policy_updated: "2026-12-01"
+
+exclude:
+  - README.md
