@@ -20,7 +20,7 @@ Mejla oss på {% include email.html %}.
 2. Tryck på **Radera konto** under **Konto**.
 3. Skriv **RADERA** i fältet **Bekräfta** och tryck på **Radera mitt konto**.
 
-Det raderar permanent ditt konto, ditt mål, dina kroppsuppgifter, din måltidslogg och dina sparade restauranger. Det går inte att ångra. Installations-id:t för användningssignalen finns kvar på telefonen tills du avinstallerar appen. Läs mer i [integritetspolicyn]({{ '/privacy/' | relative_url }}).
+Det raderar permanent ditt konto, ditt mål, dina kroppsuppgifter, din måltidslogg och dina sparade restauranger. Det går inte att ångra. Installations-id:t för användningssignalen finns kvar på telefonen tills du avinstallerar appen, och signalerna som redan har sparats raderas när testet är slut, senast 2027-01-31. Läs mer i [integritetspolicyn]({{ '/privacy/' | relative_url }}).
 
 ## Om du har glömt lösenordet
 
@@ -62,7 +62,7 @@ Email us at {% include email.html %}.
 2. Under **Konto** (Account), tap **Radera konto** (Delete account).
 3. Type **RADERA** in the **Bekräfta** (Confirm) field and tap **Radera mitt konto** (Delete my account).
 
-This permanently deletes your account, your goal, your body details, your meal log and your saved restaurants. It can’t be undone. The install id for the usage signal stays on your phone until you uninstall the app. Read more in the [privacy policy]({{ '/privacy/' | relative_url }}).
+This permanently deletes your account, your goal, your body details, your meal log and your saved restaurants. It can’t be undone. The install id for the usage signal stays on your phone until you uninstall the app, and the signals already stored are deleted when the test ends, by 2027-01-31 at the latest. Read more in the [privacy policy]({{ '/privacy/' | relative_url }}).
 
 ## If you forgot your password
 

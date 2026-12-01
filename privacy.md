@@ -24,7 +24,7 @@ Lagomål är en app som visar lunchmenyer i närheten, uppskattar näringsvärde
 - Om du vill ha ett personligt dagsmål anger du kön, ålder, längd, vikt, aktivitetsnivå och mål. Det räknas som **hälsouppgifter**. Vi sparar kroppsuppgifterna bara med ditt **uttryckliga samtycke**, och du kan hoppa över steget.
 - **Appen skickar aldrig din position** till oss. Den används bara på telefonen, för att sortera ställen efter avstånd och visa var du är på kartan. Kartleverantören ser vilket område kartan visar, och det kan vara området där du är (se avsnitt 5).
 - Om du använder **matskanningen** skickas fotot till vår AI-leverantör Anthropic (USA) för att uppskatta näringsvärdena. Vi sparar inte fotot.
-- Appen skickar en **användningssignal** med ett slumpmässigt installations-id så att vi ser om appen används igen. Vi sparar högst en signal per dag, utan ditt användar-id.
+- Under testet skickar appen en **användningssignal** med ett slumpmässigt installations-id så att vi ser om appen används igen. Vi ber om ditt samtycke innan du får appen, sparar högst en signal per dag utan ditt användar-id och raderar alla signaler när testet är slut, senast 2027-01-31.
 - Vi säljer inga uppgifter, visar ingen reklam och spårar dig inte mellan appar eller webbplatser.
 - Du kan **radera ditt konto** direkt i appen (Profil → Radera konto). Då raderas profil, kroppsuppgifter, favoriter och matlogg.
 
@@ -100,15 +100,15 @@ Hur många skanningar du har gjort per dag (ditt användar-id, datum och antal).
 - **Rättslig grund:** behandlas bara på telefonen. Appen skickar inte positionen till oss. Kartleverantören ser vilket område kartan visar, och det kan vara området där du är (se avsnitt 5).
 - **Hur länge:** sparas inte.
 
-### Användningssignal
+### Användningssignal (bara under testet)
 
-Ett slumpmässigt installations-id som skapas på telefonen, datum, tidpunkten då signalen sparades och plattform (iOS eller Android). Appen skickar signalen när du öppnar den, även innan du har loggat in, men vi sparar högst en per dag och installation.
+Ett slumpmässigt installations-id som skapas och sparas på telefonen, datum, tidpunkten då signalen sparades och plattform (iOS eller Android). Testversionen av appen skickar signalen när du öppnar den, även innan du har loggat in, men vi sparar högst en per dag och installation. Vi tar bort signalen ur appen innan den släpps publikt.
 
 - **Varifrån:** appen.
-- **Varför:** för att mäta om appen används igen (återkomst).
+- **Varför:** för att mäta om appen används igen under testet (återkomst).
 - **Koppling till dig:** signalen sparas utan ditt användar-id, men den är inte anonym. Id:t följer appen på din telefon, och om du är inloggad skickas anropet med din inloggning, precis som appens övriga anrop.
-- **Rättslig grund:** berättigat intresse (art. 6.1 f).
-- **Hur länge:** det finns ingen fast lagringstid än, och signalen gallras inte automatiskt. Den raderas inte när du raderar kontot, eftersom den inte sparas med kontot.
+- **Rättslig grund:** ditt samtycke (art. 6.1 a). Appen behöver inte id:t för att fungera, så enligt lagen (2022:482) om elektronisk kommunikation (9 kap. 28 §) får det bara sparas på och läsas från telefonen med ditt samtycke. Vi ber varje testare som vi bjuder in om samtycket innan vi skickar länken till appen.
+- **Hur länge:** när testet är slut stoppar vi insamlingen och raderar alla signaler, så snart resultatet är nedskrivet och senast 2027-01-31. En ny testperiod kräver ett nytt samtycke och ett nytt datum här. Att du raderar kontot raderar inte signalerna, eftersom de inte sparas med kontot.
 
 ### Tekniska uppgifter
 
@@ -117,7 +117,7 @@ IP-adress, tidpunkt och typ av anrop när appen kontaktar våra servrar.
 - **Varifrån:** din telefon, automatiskt.
 - **Varför:** för att leverera tjänsten, för säkerhet och för felsökning.
 - **Rättslig grund:** berättigat intresse (art. 6.1 f).
-- **Hur länge:** loggarna finns hos Supabase, som bestämmer hur länge de sparas. Vi kopierar dem inte till något eget system.
+- **Hur länge:** loggarna finns hos Supabase. På Free-planen, som vi använder, sparas API- och databasloggarna i 1 dag. Hur länge Supabases egna systemloggar sparas bestämmer Supabase. Vi kopierar inte loggarna till något eget system.
 
 Vi använder **inte** dina uppgifter för reklam, profilering för marknadsföring eller automatiserade beslut med rättslig verkan. Dagsmålet och rangordningen av rätter är automatiska beräkningar som bara visas för dig, och du kan alltid ändra dem.
 
@@ -127,6 +127,10 @@ Kroppsuppgifterna sparas bara om du har kryssat i samtyckesrutan i introduktione
 
 Samtycket till matskanningen tar du tillbaka under Profil → **Återkalla samtycke för AI-skanning**. Därefter skickas inga fler foton.
 
+Samtycket till användningssignalen ger du när du svarar ja på frågan om den i inbjudan till testet. Appen har ingen knapp för att stänga av signalen, så du tar tillbaka samtycket genom att avinstallera appen. Därefter skickas inga fler signaler.
+
+Signalerna som redan har sparats är inte kopplade till ditt konto, så vi ser inte direkt vilka som är dina. Vill du att de raderas innan testet är slut, skriv till oss och berätta vilken dag och ungefär vilken tid du först öppnade appen. Hittar vi dem raderar vi dem direkt. Har du fått appen utan vår inbjudan, till exempel via en vidarebefordrad länk, har vi inte frågat dig om samtycke. Avinstallera då appen, och skriv till oss på samma sätt om du vill att dina signaler raderas.
+
 ## 4. Uppgifter vi inte samlar in
 
 - Din position. Appen använder den bara på telefonen.
@@ -135,17 +139,20 @@ Samtycket till matskanningen tar du tillbaka under Profil → **Återkalla samty
 
 ## 5. Vem behandlar uppgifterna åt oss (personuppgiftsbiträden och mottagare)
 
-### Supabase Inc.
+### Supabase
 
 - **Roll:** personuppgiftsbiträde: databas, inloggning, e-post från inloggningstjänsten (till exempel för lösenordsåterställning) och serverfunktioner.
+- **Avtalspart:** Supabase Pte. Ltd. i Singapore. Supabase, Inc. i USA sköter teknisk support och drift.
 - **Vad de får:** alla kontouppgifter, profil, kroppsuppgifter, matlogg, favoriter, antal skanningar, användningssignalen och IP-adresser i loggar. Foton passerar serverfunktionen men sparas inte.
-- **Var:** databasen ligger i EU (Irland, eu-west-1). Supabase är ett amerikanskt företag.
+- **Var:** databasen och inloggningen ligger i EU, i regionen eu-west-1 (Irland). Viss annan data kan behandlas utanför regionen (se Överföring utanför EU/EES).
 
-### Anthropic PBC
+### Anthropic
 
 - **Roll:** personuppgiftsbiträde: AI-analys av foton från matskanningen.
+- **Avtalspart:** Anthropics kommersiella villkor gäller för API:et. Enligt dem är avtalsparten Anthropic Ireland, Limited för kunder i EES.
 - **Vad de får:** det nedskalade fotot (cirka 1024 pixlar brett) och en instruktion. Inte din e-post eller ditt namn.
-- **Var:** USA.
+- **Var:** Anthropic, PBC är ett amerikanskt företag, och fotot kan behandlas i USA.
+- **Träning:** enligt villkoren får Anthropic inte använda det vi skickar, eller svaren, för att träna sina AI-modeller.
 
 ### Apple
 
@@ -175,19 +182,22 @@ Vi lämnar ut uppgifter till myndigheter bara om lagen kräver det.
 
 ### Överföring utanför EU/EES
 
-Foton från matskanningen behandlas av Anthropic i USA, och Supabase är ett amerikanskt företag även om databasen ligger i Irland (EU). Överföringar till USA måste ha stöd i GDPR:s regler om överföring till tredjeland (kapitel V), till exempel EU–US Data Privacy Framework eller EU-kommissionens standardavtalsklausuler. Kontakta oss om du vill veta vilket stöd som gäller för respektive leverantör eller få en kopia av skyddsåtgärderna.
+- **Supabase:** databasen ligger i Irland, men Supabase kan behandla viss data utanför regionen, till exempel användningsdata som loggar, telemetri och metadata, och uppgifter vid support och säkerhetsincidenter. Överföringar till Singapore och USA bygger på EU-kommissionens standardavtalsklausuler (genomförandebeslut (EU) 2021/914), som ingår i Supabases personuppgiftsbiträdesavtal. Avtalet är en del av Supabases användarvillkor.
+- **Anthropic:** fotot kan behandlas i USA. Anthropics personuppgiftsbiträdesavtal är en del av Anthropics kommersiella villkor och innehåller samma standardavtalsklausuler, som gäller i den mån dataskyddslagstiftningen kräver det.
+
+Avtalen finns hos [Supabase](https://supabase.com/legal/customer-resources/data-processing-addendum) och [Anthropic](https://www.anthropic.com/legal/data-processing-addendum), och du kan också be oss om en kopia.
 
 ## 6. Hur länge vi sparar uppgifterna
 
-- **Konto, profil, kroppsuppgifter, favoriter, matlogg och antal skanningar:** tills du raderar kontot. När du raderar kontot tas alla dessa uppgifter bort direkt i databasen. Om Supabase har säkerhetskopior av databasen kan uppgifterna finnas kvar där en begränsad tid innan de skrivs över.
-- **Foton för matskanning:** sparas inte av oss. Hur länge Anthropic sparar dem styrs av Anthropics villkor.
-- **Användningssignal:** ingen fast lagringstid än. Den gallras inte automatiskt och påverkas inte av att du raderar kontot.
-- **Tekniska loggar:** finns hos Supabase, som bestämmer hur länge de sparas.
+- **Konto, profil, kroppsuppgifter, favoriter, matlogg och antal skanningar:** tills du raderar kontot. När du raderar kontot tas alla dessa uppgifter bort direkt i databasen. Den Supabase-plan vi använder (Free) har inga automatiska säkerhetskopior av databasen.
+- **Foton för matskanning:** sparas inte av oss. Enligt Anthropic raderas indata och utdata i Anthropics API automatiskt inom 30 dagar. Om en förfrågan flaggas för brott mot Anthropics användarpolicy kan den sparas i upp till 2 år och säkerhetsklassningen av den i upp till 7 år, och Anthropic kan spara uppgifter längre när lagen kräver det.
+- **Användningssignal:** när testet är slut stoppar vi insamlingen och raderar alla signaler, så snart resultatet är nedskrivet och senast 2027-01-31. Att du raderar kontot påverkar inte signalerna.
+- **Tekniska loggar:** finns hos Supabase. På Free-planen sparas API- och databasloggarna i 1 dag. Hur länge Supabases egna systemloggar sparas bestämmer Supabase.
 - **Lokala uppgifter på telefonen:**
   - inloggningssessionen: tills du loggar ut (när du raderar kontot loggas du också ut);
   - en kopia av din profil, så att appen kommer ihåg dina inställningar när den inte når vår server: ditt användar-id, mål, takt, ditt eget dagsmål om du har angett ett, om introduktionen är klar och när du gav dina samtycken, samt dina kroppsuppgifter om du har samtyckt till att vi sparar dem. Kopian raderas när du loggar ut (och därmed när du raderar kontot), och om du tar tillbaka samtycket för kroppsuppgifter rensas de ur kopian också;
   - en anteckning om att du har godkänt skanning av måltider (ditt användar-id och tidpunkten). Den tas bort när du loggar ut, raderar kontot eller tar tillbaka samtycket;
-  - installations-id:t för användningssignalen. Det är inte kopplat till ditt konto, så det tas inte bort när du loggar ut eller raderar kontot. Det finns kvar tills du avinstallerar appen.
+  - installations-id:t för användningssignalen (bara i testversionen). Det är inte kopplat till ditt konto, så det tas inte bort när du loggar ut eller raderar kontot. Det finns kvar tills du avinstallerar appen.
 
 När du avinstallerar appen försvinner allt detta.
 
@@ -211,11 +221,15 @@ Du har också rätt att klaga hos **Integritetsskyddsmyndigheten (IMY)**, [www.i
 
 All trafik är krypterad (HTTPS). Databasen använder radnivåsäkerhet så att varje användare bara kommer åt sina egna rader. AI-nyckeln finns bara på servern och aldrig i appen. Ingen metod är helt säker, men vi arbetar för att skydda dina uppgifter och meddelar dig och IMY vid en personuppgiftsincident när lagen kräver det.
 
-## 9. Uppskattningar är inte medicinska råd
+## 9. Åldersgräns
+
+Lagomål är inte avsett för personer under 16 år. Om du tror att någon under 16 har skapat ett konto, kontakta oss på {% include email.html %} så raderar vi kontot.
+
+## 10. Uppskattningar är inte medicinska råd
 
 Näringsvärden och dagsmål är uppskattningar och inte medicinsk rådgivning. Se våra [användarvillkor]({{ '/terms/' | relative_url }}).
 
-## 10. Ändringar
+## 11. Ändringar
 
 Vi uppdaterar policyn när appen eller lagen ändras, och datumet överst visar när den senast ändrades. Vid väsentliga ändringar meddelar vi dig också via e-post innan de börjar gälla.
 
@@ -241,7 +255,7 @@ Lagomål shows lunch menus near you, estimates the nutrition of each dish, and h
 - For a personalised daily target you can enter sex, age, height, weight, activity level and goal. This counts as **health data**. We store your body details only with your **explicit consent**, and you can skip the step.
 - **The app never sends your location** to us. It is used on the phone only, to sort places by distance and show where you are on the map. The map provider sees which area the map shows, and that can be the area where you are (see section 5).
 - If you use **meal scan**, the photo is sent to our AI provider Anthropic (USA) to estimate its nutrition. We do not store the photo.
-- The app sends a **usage signal** with a random install id so we can see whether people come back to the app. We store at most one signal a day, without your user id.
+- During the test, the app sends a **usage signal** with a random install id so we can see whether people come back to the app. We ask for your consent before you get the app, store at most one signal a day without your user id, and delete all signals when the test ends, by 2027-01-31 at the latest.
 - We do not sell data, show ads, or track you across apps or websites.
 - You can **delete your account** in the app (Profil → Radera konto, “Delete account”). This deletes your profile, body details, favourites and meal log.
 
@@ -317,15 +331,15 @@ How many scans you have made per day (your user id, the date and the count).
 - **Legal basis:** processed on the phone only. The app does not send your location to us. The map provider sees which area the map shows, and that can be the area where you are (see section 5).
 - **Retention:** not stored.
 
-### Usage signal
+### Usage signal (test only)
 
-A random install id created on the phone, the date, the time the signal was stored, and the platform (iOS or Android). The app sends the signal when you open it, even before you sign in, but we store at most one per day per install.
+A random install id created and stored on the phone, the date, the time the signal was stored, and the platform (iOS or Android). The test version of the app sends the signal when you open it, even before you sign in, but we store at most one per day per install. We will remove the signal from the app before it is released publicly.
 
 - **Source:** the app.
-- **Purpose:** to measure whether people come back to the app.
+- **Purpose:** to measure whether people come back to the app during the test.
 - **Link to you:** the signal is stored without your user id, but it is not anonymous. The id stays with the app on your phone, and if you are signed in, the request carries your sign-in, like every other request from the app.
-- **Legal basis:** legitimate interest (Art. 6(1)(f)).
-- **Retention:** there is no fixed retention period yet, and the signal is not cleaned up automatically. Deleting your account does not delete it, because it is not stored with the account.
+- **Legal basis:** your consent (Art. 6(1)(a)). The app doesn’t need the id to work, so under the Swedish Electronic Communications Act (2022:482), chapter 9, section 28, it may be stored on and read from your phone only with your consent. We ask every tester we invite for this consent before we send them the link to the app.
+- **Retention:** when the test ends we stop collecting the signal and delete all of it, as soon as the result is written down and by 2027-01-31 at the latest. A new test period would need new consent and a new date here. Deleting your account does not delete the signals, because they are not stored with the account.
 
 ### Technical data
 
@@ -334,7 +348,7 @@ IP address, time and type of request when the app contacts our servers.
 - **Source:** your phone, automatically.
 - **Purpose:** to deliver the service, for security and for troubleshooting.
 - **Legal basis:** legitimate interest (Art. 6(1)(f)).
-- **Retention:** the logs are kept by Supabase, which decides how long. We do not copy them into any system of our own.
+- **Retention:** the logs are kept by Supabase. On the Free plan we use, the API and database logs are kept for 1 day. Supabase decides how long it keeps its own system logs. We do not copy the logs into any system of our own.
 
 We do **not** use your data for advertising, marketing profiling, or automated decisions with legal effect. The daily target and dish ranking are automatic calculations shown only to you, and you can always change them.
 
@@ -344,6 +358,10 @@ Your body details are stored only if you have ticked the consent box in onboardi
 
 You withdraw the meal-scan consent under Profil → **Återkalla samtycke för AI-skanning** (“Withdraw AI scan consent”). After that, no more photos are sent.
 
+You give consent to the usage signal when you answer yes to the question about it in the invitation to the test. The app has no switch to turn the signal off, so you withdraw consent by uninstalling the app. After that, no more signals are sent.
+
+The signals already stored are not linked to your account, so we can’t directly tell which ones are yours. If you want them deleted before the test ends, write to us and tell us the day and roughly the time you first opened the app. If we find them, we delete them right away. If you got the app without our invitation, for example through a forwarded link, we have not asked for your consent. Please uninstall the app, and write to us in the same way if you want your signals deleted.
+
 ## 4. Data we do not collect
 
 - Your location. The app uses it on the phone only.
@@ -352,17 +370,20 @@ You withdraw the meal-scan consent under Profil → **Återkalla samtycke för A
 
 ## 5. Who processes data for us (processors and recipients)
 
-### Supabase Inc.
+### Supabase
 
 - **Role:** processor: database, sign-in, email from the sign-in service (for example password reset) and server functions.
+- **Contracting party:** Supabase Pte. Ltd. in Singapore. Supabase, Inc. in the USA provides technical support and operations.
 - **What they receive:** all account data, profile, body details, meal log, favourites, scan counts, the usage signal and IP addresses in logs. Photos pass through the server function but are not stored.
-- **Where:** the database is in the EU (Ireland, eu-west-1). Supabase is a US company.
+- **Where:** the database and the sign-in service are in the EU, in the eu-west-1 region (Ireland). Some other data can be processed outside the region (see Transfers outside the EU/EEA).
 
-### Anthropic PBC
+### Anthropic
 
 - **Role:** processor: AI analysis of meal-scan photos.
+- **Contracting party:** Anthropic’s commercial terms cover the API. Under them, the contracting party for customers in the EEA is Anthropic Ireland, Limited.
 - **What they receive:** the downscaled photo (about 1024 pixels wide) and an instruction. Not your email or name.
-- **Where:** USA.
+- **Where:** Anthropic, PBC is a US company, and the photo may be processed in the USA.
+- **Training:** under those terms, Anthropic may not use what we send, or the answers, to train its models.
 
 ### Apple
 
@@ -392,19 +413,22 @@ We disclose data to authorities only when the law requires it.
 
 ### Transfers outside the EU/EEA
 
-Meal-scan photos are processed by Anthropic in the USA, and Supabase is a US company even though the database is in Ireland (EU). Transfers to the USA must rest on the GDPR’s rules for transfers to third countries (Chapter V), for example the EU–US Data Privacy Framework or the European Commission’s Standard Contractual Clauses. Contact us to find out which one applies to each provider, or to get a copy of the safeguards.
+- **Supabase:** the database is in Ireland, but Supabase can process some data outside the region, for example usage data such as logs, telemetry and metadata, and data handled in support cases and security incidents. Transfers to Singapore and the USA rely on the Standard Contractual Clauses approved by the European Commission (Implementing Decision (EU) 2021/914), which are part of Supabase’s data processing addendum. The addendum is part of Supabase’s terms of service.
+- **Anthropic:** the photo may be processed in the USA. Anthropic’s data processing addendum is part of Anthropic’s commercial terms and includes the same Standard Contractual Clauses, which apply to the extent data protection law requires them.
+
+You can read the addenda on [Supabase’s site](https://supabase.com/legal/customer-resources/data-processing-addendum) and [Anthropic’s site](https://www.anthropic.com/legal/data-processing-addendum), or ask us for a copy.
 
 ## 6. How long we keep data
 
-- **Account, profile, body details, favourites, meal log and scan counts:** until you delete the account. Deleting the account removes all of these from the database immediately. If Supabase keeps backups of the database, the data can remain there for a limited time until they are overwritten.
-- **Meal-scan photos:** not stored by us. How long Anthropic keeps them is governed by Anthropic’s terms.
-- **Usage signal:** no fixed period yet. It is not cleaned up automatically and is not affected by deleting your account.
-- **Technical logs:** kept by Supabase, which decides how long.
+- **Account, profile, body details, favourites, meal log and scan counts:** until you delete the account. Deleting the account removes all of these from the database immediately. The Supabase plan we use (Free) has no automatic database backups.
+- **Meal-scan photos:** not stored by us. According to Anthropic, inputs and outputs of its API are deleted automatically within 30 days. If a request is flagged as violating Anthropic’s usage policy, it can be kept for up to 2 years and its safety classification for up to 7 years, and Anthropic may keep data longer where the law requires it.
+- **Usage signal:** when the test ends we stop collecting it and delete all of it, as soon as the result is written down and by 2027-01-31 at the latest. Deleting your account does not affect it.
+- **Technical logs:** kept by Supabase. On the Free plan, the API and database logs are kept for 1 day. Supabase decides how long it keeps its own system logs.
 - **Local data on your phone:**
   - the sign-in session: until you sign out (deleting the account also signs you out);
   - a copy of your profile, so the app remembers your settings when it can’t reach our server: your user id, goal, pace, your own daily target if you set one, onboarding status and the dates of your consents, plus your body details if you have consented to us storing them. The copy is deleted when you sign out (and so when you delete the account), and withdrawing the body-details consent clears them from the copy too;
   - a note that you agreed to meal scanning (your user id and the time). It is removed when you sign out, delete your account or withdraw the consent;
-  - the install id for the usage signal. It is not linked to your account, so signing out or deleting the account does not remove it. It stays until you uninstall the app.
+  - the install id for the usage signal (test version only). It is not linked to your account, so signing out or deleting the account does not remove it. It stays until you uninstall the app.
 
 Uninstalling the app removes all of this.
 
@@ -428,11 +452,15 @@ You may also lodge a complaint with the Swedish Authority for Privacy Protection
 
 All traffic is encrypted (HTTPS). The database uses row-level security, so each user can only reach their own rows. The AI key exists only on the server, never in the app. No method is perfectly secure, but we work to protect your data and will notify you and IMY of a personal data breach where the law requires it.
 
-## 9. Estimates are not medical advice
+## 9. Minimum age
+
+Lagomål is not meant for anyone under 16. If you believe someone under 16 has created an account, contact us at {% include email.html %} and we will delete it.
+
+## 10. Estimates are not medical advice
 
 Nutrition values and daily targets are estimates, not medical advice. See our [terms of use]({{ '/terms/' | relative_url }}).
 
-## 10. Changes
+## 11. Changes
 
 We update this policy when the app or the law changes, and the date at the top shows when it last changed. For material changes we will also tell you by email before they take effect.
 

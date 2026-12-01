@@ -38,6 +38,7 @@ I den utsträckning lagen tillåter ansvarar vi inte för indirekta skador eller
 
 ## 5. Ditt konto
 
+- Du måste vara minst 16 år för att skapa ett konto och använda Lagomål.
 - Du ansvarar för att uppgifterna du lämnar är dina egna och för att hålla lösenordet hemligt.
 - Du kan när som helst radera kontot i appen under **Profil → Radera konto**. Då raderas dina uppgifter enligt integritetspolicyn.
 - Vi kan stänga av ett konto som används i strid med villkoren, till exempel för att överbelasta eller missbruka matskanningen eller tjänsten i övrigt.
@@ -104,6 +105,7 @@ To the extent the law allows, we are not liable for indirect damage or for damag
 
 ## 5. Your account
 
+- You must be at least 16 to create an account and use Lagomål.
 - You are responsible for providing your own details and keeping your password secret.
 - You can delete your account at any time in the app under **Profil → Radera konto** (“Delete account”). Your data is then deleted as described in the privacy policy.
 - We may suspend an account used in breach of these terms, for example to overload or abuse meal scan or the service in general.
