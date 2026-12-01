@@ -1,0 +1,31 @@
+# Builds the site with the builder GitHub Pages uses for this repo's legacy build of main
+# (actions/jekyll-build-pages, the github-pages gem) and uploads the result as the "site"
+# artifact, so the rendered HTML can be checked before a change goes live. It deploys
+# nothing: it only reads the repo, and Pages still builds and serves main on its own.
+name: Build check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build with the GitHub Pages builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Upload the built site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: _site
+          if-no-files-found: error
