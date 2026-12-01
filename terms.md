@@ -68,7 +68,7 @@ Vi kan ändra villkoren. Väsentliga ändringar publicerar vi på den här sidan
 
 ## 11. Tillämplig lag och tvister
 
-Svensk lag gäller. Tvister prövas av svensk allmän domstol, men som konsument kan du även vända dig till domstol i det EU-land där du bor och har alltid kvar det skydd som tvingande lag i ditt hemland ger. Du kan också vända dig till Allmänna reklamationsnämnden (ARN), [www.arn.se](https://www.arn.se).
+Svensk lag gäller. Tvister prövas av svensk allmän domstol, men som konsument kan du även vända dig till domstol i det EU-land där du bor och har alltid kvar det skydd som tvingande lag i ditt hemland ger.
 
 </section>
 
@@ -134,6 +134,6 @@ We may change these terms. We publish material changes on this page and tell you
 
 ## 11. Governing law and disputes
 
-Swedish law applies. Disputes are decided by Swedish general courts, but as a consumer you may also go to the courts of the EU country where you live, and you keep the protection of the mandatory law of your home country. You can also turn to the Swedish National Board for Consumer Disputes (ARN), [www.arn.se](https://www.arn.se).
+Swedish law applies. Disputes are decided by Swedish general courts, but as a consumer you may also go to the courts of the EU country where you live, and you keep the protection of the mandatory law of your home country.
 
 </section>

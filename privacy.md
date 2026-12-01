@@ -22,7 +22,7 @@ Lagomål är en app som visar lunchmenyer i närheten, uppskattar näringsvärde
 
 - Du skapar ett konto med e-post och lösenord. Kontot behövs för att spara din profil, dina favoriter och din matlogg.
 - Om du vill ha ett personligt dagsmål anger du kön, ålder, längd, vikt, aktivitetsnivå och mål. Det räknas som **hälsouppgifter**. Vi sparar kroppsuppgifterna bara med ditt **uttryckliga samtycke**, och du kan hoppa över steget.
-- **Appen skickar aldrig din position** till oss eller någon annan. Den används bara på telefonen, för att sortera ställen efter avstånd och visa var du är på kartan.
+- **Appen skickar aldrig din position** till oss. Den används bara på telefonen, för att sortera ställen efter avstånd och visa var du är på kartan. Kartleverantören ser vilket område kartan visar, och det kan vara området där du är (se avsnitt 5).
 - Om du använder **matskanningen** skickas fotot till vår AI-leverantör Anthropic (USA) för att uppskatta näringsvärdena. Vi sparar inte fotot.
 - Appen skickar en **användningssignal** med ett slumpmässigt installations-id så att vi ser om appen används igen. Vi sparar högst en signal per dag, utan ditt användar-id.
 - Vi säljer inga uppgifter, visar ingen reklam och spårar dig inte mellan appar eller webbplatser.
@@ -59,7 +59,7 @@ Kön, ålder, längd, vikt och aktivitetsnivå.
 
 ### Matlogg
 
-Rätter du markerar med **Jag åt det här** eller loggar själv med **Logga måltid** (även efter en skanning): namn, restaurang, datum och uppskattade näringsvärden.
+Rätter du markerar med **Jag åt det här** eller loggar själv med **Logga måltid** (även efter en skanning): namn, restaurang, datum, tidpunkten då du loggade rätten och uppskattade näringsvärden.
 
 - **Varifrån:** du.
 - **Varför:** för att visa vad du har ätit i dag och hur mycket som finns kvar av dagsmålet.
@@ -97,12 +97,12 @@ Hur många skanningar du har gjort per dag (ditt användar-id, datum och antal).
 
 - **Varifrån:** telefonens platstjänst, bara om du tillåter det.
 - **Varför:** för att sortera ställen efter avstånd och visa var du är på kartan.
-- **Rättslig grund:** behandlas bara på telefonen. Appen skickar inte positionen till oss eller någon annan.
+- **Rättslig grund:** behandlas bara på telefonen. Appen skickar inte positionen till oss. Kartleverantören ser vilket område kartan visar, och det kan vara området där du är (se avsnitt 5).
 - **Hur länge:** sparas inte.
 
 ### Användningssignal
 
-Ett slumpmässigt installations-id som skapas på telefonen, datum och plattform (iOS eller Android). Appen skickar signalen när du öppnar den, även innan du har loggat in, men vi sparar högst en per dag och installation.
+Ett slumpmässigt installations-id som skapas på telefonen, datum, tidpunkten då signalen sparades och plattform (iOS eller Android). Appen skickar signalen när du öppnar den, även innan du har loggat in, men vi sparar högst en per dag och installation.
 
 - **Varifrån:** appen.
 - **Varför:** för att mäta om appen används igen (återkomst).
@@ -151,7 +151,7 @@ Samtycket till matskanningen tar du tillbaka under Profil → **Återkalla samty
 
 - **Roll:** självständigt personuppgiftsansvarig.
 - **Vad de får:** kartbilder när du öppnar kartan på iPhone (Apple Maps), vilket ger Apple din IP-adress och vilket kartområde som visas, samt App Store- och TestFlight-uppgifter enligt Apples egen policy.
-- **TestFlight:** under testet delas appen via TestFlight. Om du skickar feedback där, till exempel en skärmdump med en kommentar, eller om appen kraschar, får vi feedbacken och kraschrapporten i App Store Connect tillsammans med uppgifter om appen och enheten. Har du gått med via en offentlig länk visas du som anonym, om du inte själv anger din e-postadress när du skickar feedback.
+- **TestFlight:** under testet delas appen via TestFlight. Om du skickar feedback där, till exempel en skärmdump med en kommentar, eller om appen kraschar, får vi feedbacken och kraschrapporten i App Store Connect tillsammans med uppgifter om appen och enheten. Har du gått med via en offentlig länk visas du som anonym, om du inte själv anger din e-postadress när du skickar feedback. Om vi i stället bjuder in dig via e-post finns det namn och den e-postadress som vi angav i inbjudan i App Store Connect, och e-postadressen visas med din feedback.
 
 ### Google
 
@@ -199,7 +199,7 @@ Du har rätt att:
 - **rätta** felaktiga uppgifter (art. 16). Mål och kroppsuppgifter kan du ändra själv under Profil,
 - **radera** dina uppgifter (art. 17). Profil → **Radera konto** raderar kontot och alla kopplade uppgifter direkt,
 - **begränsa** behandlingen (art. 18),
-- **dataportabilitet** (art. 20): få dina uppgifter i ett maskinläsbart format. Appen har ingen exportfunktion än, så skriv till oss så skickar vi dem som en JSON-fil,
+- **få ut dina uppgifter** i ett maskinläsbart format (dataportabilitet, art. 20). Appen har ingen exportfunktion än, så skriv till oss så skickar vi dem som en JSON-fil,
 - **invända** mot behandling som bygger på berättigat intresse (art. 21),
 - **ta tillbaka ett samtycke** när som helst, utan att det påverkar behandlingen innan dess.
 
@@ -239,7 +239,7 @@ Lagomål shows lunch menus near you, estimates the nutrition of each dish, and h
 
 - You create an account with an email address and a password. The account stores your profile, favourites and meal log.
 - For a personalised daily target you can enter sex, age, height, weight, activity level and goal. This counts as **health data**. We store your body details only with your **explicit consent**, and you can skip the step.
-- **The app never sends your location** to us or anyone else. It is used on the phone only, to sort places by distance and show where you are on the map.
+- **The app never sends your location** to us. It is used on the phone only, to sort places by distance and show where you are on the map. The map provider sees which area the map shows, and that can be the area where you are (see section 5).
 - If you use **meal scan**, the photo is sent to our AI provider Anthropic (USA) to estimate its nutrition. We do not store the photo.
 - The app sends a **usage signal** with a random install id so we can see whether people come back to the app. We store at most one signal a day, without your user id.
 - We do not sell data, show ads, or track you across apps or websites.
@@ -276,7 +276,7 @@ Sex, age, height, weight and activity level.
 
 ### Meal log
 
-Dishes you mark with **Jag åt det här** (“I ate this”) or log yourself with **Logga måltid** (“Log a meal”), also after a scan: name, restaurant, date and estimated nutrition.
+Dishes you mark with **Jag åt det här** (“I ate this”) or log yourself with **Logga måltid** (“Log a meal”), also after a scan: name, restaurant, date, the time you logged it, and estimated nutrition.
 
 - **Source:** you.
 - **Purpose:** to show what you have eaten today and what remains of your daily target.
@@ -314,12 +314,12 @@ How many scans you have made per day (your user id, the date and the count).
 
 - **Source:** your phone’s location service, only if you allow it.
 - **Purpose:** to sort places by distance and show where you are on the map.
-- **Legal basis:** processed on the phone only. The app does not send your location to us or anyone else.
+- **Legal basis:** processed on the phone only. The app does not send your location to us. The map provider sees which area the map shows, and that can be the area where you are (see section 5).
 - **Retention:** not stored.
 
 ### Usage signal
 
-A random install id created on the phone, the date and the platform (iOS or Android). The app sends the signal when you open it, even before you sign in, but we store at most one per day per install.
+A random install id created on the phone, the date, the time the signal was stored, and the platform (iOS or Android). The app sends the signal when you open it, even before you sign in, but we store at most one per day per install.
 
 - **Source:** the app.
 - **Purpose:** to measure whether people come back to the app.
@@ -368,7 +368,7 @@ You withdraw the meal-scan consent under Profil → **Återkalla samtycke för A
 
 - **Role:** independent controller.
 - **What they receive:** map tiles when you open the map on iPhone (Apple Maps), which gives Apple your IP address and the map area shown, plus App Store and TestFlight data under Apple’s own policy.
-- **TestFlight:** during the test the app is shared through TestFlight. If you send feedback there, such as a screenshot with a comment, or if the app crashes, we receive the feedback and the crash report in App Store Connect, along with information about the app and the device. If you joined through a public link you appear as anonymous, unless you enter your email address when you send feedback.
+- **TestFlight:** during the test the app is shared through TestFlight. If you send feedback there, such as a screenshot with a comment, or if the app crashes, we receive the feedback and the crash report in App Store Connect, along with information about the app and the device. If you joined through a public link you appear as anonymous, unless you enter your email address when you send feedback. If we invite you by email instead, App Store Connect holds the name and email address we entered in the invitation, and the email address is shown with your feedback.
 
 ### Google
 
@@ -414,9 +414,9 @@ You have the right to:
 
 - **access** your data (Art. 15) and get a copy,
 - **rectify** inaccurate data (Art. 16). You can edit your goal and body details yourself in Profil,
-- **erasure** (Art. 17). Profil → **Radera konto** (“Delete account”) deletes the account and all linked data immediately,
+- **have your data erased** (Art. 17). Profil → **Radera konto** (“Delete account”) deletes the account and all linked data immediately,
 - **restrict** processing (Art. 18),
-- **data portability** (Art. 20): receive your data in a machine-readable format. The app has no export yet, so write to us and we will send it as a JSON file,
+- **receive your data** in a machine-readable format (data portability, Art. 20). The app has no export yet, so write to us and we will send it as a JSON file,
 - **object** to processing based on legitimate interest (Art. 21),
 - **withdraw consent** at any time, without affecting earlier processing.
 
