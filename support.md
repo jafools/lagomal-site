@@ -20,7 +20,7 @@ Mejla oss på {% include email.html %}.
 2. Tryck på **Radera konto** under **Konto**.
 3. Skriv **RADERA** i fältet **Bekräfta** och tryck på **Radera mitt konto**.
 
-Det raderar permanent ditt konto, ditt mål, dina kroppsuppgifter, din måltidslogg och dina sparade restauranger. Det går inte att ångra. Installations-id:t för användningssignalen finns kvar på telefonen tills du avinstallerar appen, och signalerna som redan har sparats raderas när testet är slut, senast 2027-01-31. Läs mer i [integritetspolicyn]({{ '/privacy/' | relative_url }}).
+Det raderar permanent ditt konto, ditt mål, dina kroppsuppgifter, din matlogg och dina sparade restauranger. Det går inte att ångra. Installations-id:t för användningssignalen finns kvar på telefonen tills du avinstallerar appen, och signalerna som redan har sparats raderas när testet är slut, senast 2027-01-31. Läs mer i [integritetspolicyn]({{ '/privacy/' | relative_url }}).
 
 ## Om du har glömt lösenordet
 

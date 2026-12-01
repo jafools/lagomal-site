@@ -24,7 +24,7 @@ Lagomål är en app som visar lunchmenyer i närheten, uppskattar näringsvärde
 - Om du vill ha ett personligt dagsmål anger du kön, ålder, längd, vikt, aktivitetsnivå och mål. Det räknas som **hälsouppgifter**. Vi sparar kroppsuppgifterna bara med ditt **uttryckliga samtycke**, och du kan hoppa över steget.
 - **Appen skickar aldrig din position** till oss. Den används bara på telefonen, för att sortera ställen efter avstånd och visa var du är på kartan. Kartleverantören ser vilket område kartan visar, och det kan vara området där du är (se avsnitt 5).
 - Om du använder **matskanningen** skickas fotot till vår AI-leverantör Anthropic (USA) för att uppskatta näringsvärdena. Vi sparar inte fotot.
-- Under testet skickar appen en **användningssignal** med ett slumpmässigt installations-id så att vi ser om appen används igen. Vi ber om ditt samtycke innan du får appen, sparar högst en signal per dag utan ditt användar-id och raderar alla signaler när testet är slut, senast 2027-01-31.
+- Under testet skickar appen en **användningssignal** med ett slumpmässigt installations-id så att vi ser om appen används igen. Vi ber testarna som vi bjuder in om samtycke innan de får appen. Vi sparar högst en signal per dag utan ditt användar-id och raderar alla signaler när testet är slut, senast 2027-01-31.
 - Vi säljer inga uppgifter, visar ingen reklam och spårar dig inte mellan appar eller webbplatser.
 - Du kan **radera ditt konto** direkt i appen (Profil → Radera konto). Då raderas profil, kroppsuppgifter, favoriter och matlogg.
 
@@ -110,14 +110,23 @@ Ett slumpmässigt installations-id som skapas och sparas på telefonen, datum, t
 - **Rättslig grund:** ditt samtycke (art. 6.1 a). Appen behöver inte id:t för att fungera, så enligt lagen (2022:482) om elektronisk kommunikation (9 kap. 28 §) får det bara sparas på och läsas från telefonen med ditt samtycke. Vi ber varje testare som vi bjuder in om samtycket innan vi skickar länken till appen.
 - **Hur länge:** när testet är slut stoppar vi insamlingen och raderar alla signaler, så snart resultatet är nedskrivet och senast 2027-01-31. En ny testperiod kräver ett nytt samtycke och ett nytt datum här. Att du raderar kontot raderar inte signalerna, eftersom de inte sparas med kontot.
 
+### Kontakt med oss och testet
+
+Mejl du skickar till oss, inbjudan till testet och ditt svar på frågan om användningssignalen, och den feedback och de kraschrapporter som når oss via TestFlight (se Apple i avsnitt 5).
+
+- **Varifrån:** du, och Apple för uppgifterna från TestFlight.
+- **Varför:** för att svara dig, rätta fel som testet visar och kunna visa vem som har samtyckt till användningssignalen (art. 7.1).
+- **Rättslig grund:** berättigat intresse (art. 6.1 f).
+- **Hur länge:** mejl tills ärendet är klart. Inbjudan och ditt svar sparar vi tills signalerna är raderade, senast 2027-01-31. När testet är slut raderar vi feedbacken och kraschrapporterna i App Store Connect och tar bort testarna ur TestFlight, senast 2027-01-31.
+
 ### Tekniska uppgifter
 
-IP-adress, tidpunkt och typ av anrop när appen kontaktar våra servrar.
+IP-adress, tidpunkt och typ av anrop när appen kontaktar våra servrar. Inloggningstjänsten loggar också händelser på kontot, som registrering, inloggning, utloggning och radering, med ditt användar-id och din e-postadress. För din inloggning sparar den dessutom IP-adressen och user agent (en teknisk uppgift om appen och telefonens system).
 
 - **Varifrån:** din telefon, automatiskt.
 - **Varför:** för att leverera tjänsten, för säkerhet och för felsökning.
 - **Rättslig grund:** berättigat intresse (art. 6.1 f).
-- **Hur länge:** loggarna finns hos Supabase. På Free-planen, som vi använder, sparas API- och databasloggarna i 1 dag. Hur länge Supabases egna systemloggar sparas bestämmer Supabase. Vi kopierar inte loggarna till något eget system.
+- **Hur länge:** loggarna finns hos Supabase. På Free-planen, som vi använder, sparas API- och databasloggarna i 1 dag och inloggningstjänstens händelselogg i 24 timmar. IP-adressen och user agent för din inloggning sparas tills du loggar ut eller raderar kontot. Hur länge Supabases egna systemloggar sparas bestämmer Supabase. Vi kopierar inte loggarna till något eget system.
 
 Vi använder **inte** dina uppgifter för reklam, profilering för marknadsföring eller automatiserade beslut med rättslig verkan. Dagsmålet och rangordningen av rätter är automatiska beräkningar som bara visas för dig, och du kan alltid ändra dem.
 
@@ -144,7 +153,7 @@ Signalerna som redan har sparats är inte kopplade till ditt konto, så vi ser i
 - **Roll:** personuppgiftsbiträde: databas, inloggning, e-post från inloggningstjänsten (till exempel för lösenordsåterställning) och serverfunktioner.
 - **Avtalspart:** Supabase Pte. Ltd. i Singapore. Supabase, Inc. i USA sköter teknisk support och drift.
 - **Vad de får:** alla kontouppgifter, profil, kroppsuppgifter, matlogg, favoriter, antal skanningar, användningssignalen och IP-adresser i loggar. Foton passerar serverfunktionen men sparas inte.
-- **Var:** databasen och inloggningen ligger i EU, i regionen eu-west-1 (Irland). Viss annan data kan behandlas utanför regionen (se Överföring utanför EU/EES).
+- **Var:** databasen och inloggningen ligger i EU, i regionen eu-west-1 (Irland). Serverfunktionerna, till exempel den som tar emot fotot när du skannar, körs i den Supabase-region som ligger närmast dig, så de kan köras utanför Irland. Viss annan data kan behandlas utanför regionen (se Överföring utanför EU/EES).
 
 ### Anthropic
 
@@ -192,7 +201,8 @@ Avtalen finns hos [Supabase](https://supabase.com/legal/customer-resources/data-
 - **Konto, profil, kroppsuppgifter, favoriter, matlogg och antal skanningar:** tills du raderar kontot. När du raderar kontot tas alla dessa uppgifter bort direkt i databasen. Den Supabase-plan vi använder (Free) har inga automatiska säkerhetskopior av databasen.
 - **Foton för matskanning:** sparas inte av oss. Enligt Anthropic raderas indata och utdata i Anthropics API automatiskt inom 30 dagar. Om en förfrågan flaggas för brott mot Anthropics användarpolicy kan den sparas i upp till 2 år och säkerhetsklassningen av den i upp till 7 år, och Anthropic kan spara uppgifter längre när lagen kräver det.
 - **Användningssignal:** när testet är slut stoppar vi insamlingen och raderar alla signaler, så snart resultatet är nedskrivet och senast 2027-01-31. Att du raderar kontot påverkar inte signalerna.
-- **Tekniska loggar:** finns hos Supabase. På Free-planen sparas API- och databasloggarna i 1 dag. Hur länge Supabases egna systemloggar sparas bestämmer Supabase.
+- **Kontakt med oss och testet:** mejl tills ärendet är klart. Inbjudan och ditt svar om användningssignalen tills signalerna är raderade, senast 2027-01-31. Feedback och kraschrapporter i App Store Connect raderar vi, och testarna tar vi bort ur TestFlight, när testet är slut och senast 2027-01-31.
+- **Tekniska loggar:** finns hos Supabase. På Free-planen sparas API- och databasloggarna i 1 dag och inloggningstjänstens händelselogg i 24 timmar. IP-adressen och user agent för din inloggning sparas tills du loggar ut eller raderar kontot. Hur länge Supabases egna systemloggar sparas bestämmer Supabase.
 - **Lokala uppgifter på telefonen:**
   - inloggningssessionen: tills du loggar ut (när du raderar kontot loggas du också ut);
   - en kopia av din profil, så att appen kommer ihåg dina inställningar när den inte når vår server: ditt användar-id, mål, takt, ditt eget dagsmål om du har angett ett, om introduktionen är klar och när du gav dina samtycken, samt dina kroppsuppgifter om du har samtyckt till att vi sparar dem. Kopian raderas när du loggar ut (och därmed när du raderar kontot), och om du tar tillbaka samtycket för kroppsuppgifter rensas de ur kopian också;
@@ -207,7 +217,7 @@ Du har rätt att:
 
 - **få tillgång** till dina uppgifter (art. 15) och få en kopia,
 - **rätta** felaktiga uppgifter (art. 16). Mål och kroppsuppgifter kan du ändra själv under Profil,
-- **radera** dina uppgifter (art. 17). Profil → **Radera konto** raderar kontot och alla kopplade uppgifter direkt,
+- **radera** dina uppgifter (art. 17). Profil → **Radera konto** raderar kontot och alla kopplade uppgifter direkt, och tekniska loggar raderas enligt avsnitt 6,
 - **begränsa** behandlingen (art. 18),
 - **få ut dina uppgifter** i ett maskinläsbart format (dataportabilitet, art. 20). Appen har ingen exportfunktion än, så skriv till oss så skickar vi dem som en JSON-fil,
 - **invända** mot behandling som bygger på berättigat intresse (art. 21),
@@ -255,7 +265,7 @@ Lagomål shows lunch menus near you, estimates the nutrition of each dish, and h
 - For a personalised daily target you can enter sex, age, height, weight, activity level and goal. This counts as **health data**. We store your body details only with your **explicit consent**, and you can skip the step.
 - **The app never sends your location** to us. It is used on the phone only, to sort places by distance and show where you are on the map. The map provider sees which area the map shows, and that can be the area where you are (see section 5).
 - If you use **meal scan**, the photo is sent to our AI provider Anthropic (USA) to estimate its nutrition. We do not store the photo.
-- During the test, the app sends a **usage signal** with a random install id so we can see whether people come back to the app. We ask for your consent before you get the app, store at most one signal a day without your user id, and delete all signals when the test ends, by 2027-01-31 at the latest.
+- During the test, the app sends a **usage signal** with a random install id so we can see whether people come back to the app. We ask the testers we invite for consent before they get the app. We store at most one signal a day without your user id, and delete all signals when the test ends, by 2027-01-31 at the latest.
 - We do not sell data, show ads, or track you across apps or websites.
 - You can **delete your account** in the app (Profil → Radera konto, “Delete account”). This deletes your profile, body details, favourites and meal log.
 
@@ -341,14 +351,23 @@ A random install id created and stored on the phone, the date, the time the sign
 - **Legal basis:** your consent (Art. 6(1)(a)). The app doesn’t need the id to work, so under the Swedish Electronic Communications Act (2022:482), chapter 9, section 28, it may be stored on and read from your phone only with your consent. We ask every tester we invite for this consent before we send them the link to the app.
 - **Retention:** when the test ends we stop collecting the signal and delete all of it, as soon as the result is written down and by 2027-01-31 at the latest. A new test period would need new consent and a new date here. Deleting your account does not delete the signals, because they are not stored with the account.
 
+### Contact with us and the test
+
+Emails you send us, the invitation to the test and your answer to the question about the usage signal, and the feedback and crash reports that reach us through TestFlight (see Apple in section 5).
+
+- **Source:** you, and Apple for the data from TestFlight.
+- **Purpose:** to reply to you, fix problems the test shows, and be able to show who consented to the usage signal (Art. 7(1)).
+- **Legal basis:** legitimate interest (Art. 6(1)(f)).
+- **Retention:** emails until the matter is resolved. We keep the invitation and your answer until the signals are deleted, by 2027-01-31 at the latest. When the test ends we delete the feedback and crash reports in App Store Connect and remove the testers from TestFlight, by 2027-01-31 at the latest.
+
 ### Technical data
 
-IP address, time and type of request when the app contacts our servers.
+IP address, time and type of request when the app contacts our servers. The sign-in service also logs events on your account, such as sign-up, sign-in, sign-out and deletion, with your user id and email address. For your sign-in it also stores the IP address and user agent (technical details of the app and the phone’s system).
 
 - **Source:** your phone, automatically.
 - **Purpose:** to deliver the service, for security and for troubleshooting.
 - **Legal basis:** legitimate interest (Art. 6(1)(f)).
-- **Retention:** the logs are kept by Supabase. On the Free plan we use, the API and database logs are kept for 1 day. Supabase decides how long it keeps its own system logs. We do not copy the logs into any system of our own.
+- **Retention:** the logs are kept by Supabase. On the Free plan we use, the API and database logs are kept for 1 day and the sign-in service’s event log for 24 hours. The IP address and user agent of your sign-in are kept until you sign out or delete the account. Supabase decides how long it keeps its own system logs. We do not copy the logs into any system of our own.
 
 We do **not** use your data for advertising, marketing profiling, or automated decisions with legal effect. The daily target and dish ranking are automatic calculations shown only to you, and you can always change them.
 
@@ -375,7 +394,7 @@ The signals already stored are not linked to your account, so we can’t directl
 - **Role:** processor: database, sign-in, email from the sign-in service (for example password reset) and server functions.
 - **Contracting party:** Supabase Pte. Ltd. in Singapore. Supabase, Inc. in the USA provides technical support and operations.
 - **What they receive:** all account data, profile, body details, meal log, favourites, scan counts, the usage signal and IP addresses in logs. Photos pass through the server function but are not stored.
-- **Where:** the database and the sign-in service are in the EU, in the eu-west-1 region (Ireland). Some other data can be processed outside the region (see Transfers outside the EU/EEA).
+- **Where:** the database and the sign-in service are in the EU, in the eu-west-1 region (Ireland). The server functions, such as the one that receives the photo when you scan, run in the Supabase region closest to you, so they can run outside Ireland. Some other data can be processed outside the region (see Transfers outside the EU/EEA).
 
 ### Anthropic
 
@@ -423,7 +442,8 @@ You can read the addenda on [Supabase’s site](https://supabase.com/legal/custo
 - **Account, profile, body details, favourites, meal log and scan counts:** until you delete the account. Deleting the account removes all of these from the database immediately. The Supabase plan we use (Free) has no automatic database backups.
 - **Meal-scan photos:** not stored by us. According to Anthropic, inputs and outputs of its API are deleted automatically within 30 days. If a request is flagged as violating Anthropic’s usage policy, it can be kept for up to 2 years and its safety classification for up to 7 years, and Anthropic may keep data longer where the law requires it.
 - **Usage signal:** when the test ends we stop collecting it and delete all of it, as soon as the result is written down and by 2027-01-31 at the latest. Deleting your account does not affect it.
-- **Technical logs:** kept by Supabase. On the Free plan, the API and database logs are kept for 1 day. Supabase decides how long it keeps its own system logs.
+- **Contact with us and the test:** emails until the matter is resolved. The invitation and your answer about the usage signal until the signals are deleted, by 2027-01-31 at the latest. We delete the feedback and crash reports in App Store Connect, and remove the testers from TestFlight, when the test ends and by 2027-01-31 at the latest.
+- **Technical logs:** kept by Supabase. On the Free plan, the API and database logs are kept for 1 day and the sign-in service’s event log for 24 hours. The IP address and user agent of your sign-in are kept until you sign out or delete the account. Supabase decides how long it keeps its own system logs.
 - **Local data on your phone:**
   - the sign-in session: until you sign out (deleting the account also signs you out);
   - a copy of your profile, so the app remembers your settings when it can’t reach our server: your user id, goal, pace, your own daily target if you set one, onboarding status and the dates of your consents, plus your body details if you have consented to us storing them. The copy is deleted when you sign out (and so when you delete the account), and withdrawing the body-details consent clears them from the copy too;
@@ -438,7 +458,7 @@ You have the right to:
 
 - **access** your data (Art. 15) and get a copy,
 - **rectify** inaccurate data (Art. 16). You can edit your goal and body details yourself in Profil,
-- **have your data erased** (Art. 17). Profil → **Radera konto** (“Delete account”) deletes the account and all linked data immediately,
+- **have your data erased** (Art. 17). Profil → **Radera konto** (“Delete account”) deletes the account and all linked data immediately, and technical logs are deleted as set out in section 6,
 - **restrict** processing (Art. 18),
 - **receive your data** in a machine-readable format (data portability, Art. 20). The app has no export yet, so write to us and we will send it as a JSON file,
 - **object** to processing based on legitimate interest (Art. 21),
