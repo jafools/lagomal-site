@@ -117,7 +117,7 @@ Mejl du skickar till oss, inbjudan till testet och ditt svar på frågan om anv�
 - **Varifrån:** du, och Apple för uppgifterna från TestFlight.
 - **Varför:** för att svara dig, rätta fel som testet visar och kunna visa vem som har samtyckt till användningssignalen (art. 7.1).
 - **Rättslig grund:** berättigat intresse (art. 6.1 f).
-- **Hur länge:** mejl tills ärendet är klart. Inbjudan och ditt svar sparar vi tills signalerna är raderade, senast 2027-01-31. När testet är slut raderar vi feedbacken och kraschrapporterna i App Store Connect och tar bort testarna ur TestFlight, senast 2027-01-31.
+- **Hur länge:** mejl tills ärendet är klart. Vår kopia av inbjudan och ditt svar raderar vi när signalerna är raderade, senast 2027-01-31. När testet är slut raderar vi testarnas feedback i App Store Connect och tar bort testarna ur TestFlight, senast 2027-01-31. Kraschrapporter som Apple tar fram sparar Apple enligt sina egna villkor.
 
 ### Tekniska uppgifter
 
@@ -201,7 +201,7 @@ Avtalen finns hos [Supabase](https://supabase.com/legal/customer-resources/data-
 - **Konto, profil, kroppsuppgifter, favoriter, matlogg och antal skanningar:** tills du raderar kontot. När du raderar kontot tas alla dessa uppgifter bort direkt i databasen. Den Supabase-plan vi använder (Free) har inga automatiska säkerhetskopior av databasen.
 - **Foton för matskanning:** sparas inte av oss. Enligt Anthropic raderas indata och utdata i Anthropics API automatiskt inom 30 dagar. Om en förfrågan flaggas för brott mot Anthropics användarpolicy kan den sparas i upp till 2 år och säkerhetsklassningen av den i upp till 7 år, och Anthropic kan spara uppgifter längre när lagen kräver det.
 - **Användningssignal:** när testet är slut stoppar vi insamlingen och raderar alla signaler, så snart resultatet är nedskrivet och senast 2027-01-31. Att du raderar kontot påverkar inte signalerna.
-- **Kontakt med oss och testet:** mejl tills ärendet är klart. Inbjudan och ditt svar om användningssignalen tills signalerna är raderade, senast 2027-01-31. Feedback och kraschrapporter i App Store Connect raderar vi, och testarna tar vi bort ur TestFlight, när testet är slut och senast 2027-01-31.
+- **Kontakt med oss och testet:** mejl tills ärendet är klart. Vår kopia av inbjudan och ditt svar om användningssignalen tills signalerna är raderade, senast 2027-01-31. Testarnas feedback i App Store Connect raderar vi, och testarna tar vi bort ur TestFlight, när testet är slut och senast 2027-01-31. Kraschrapporter som Apple tar fram sparar Apple enligt sina egna villkor.
 - **Tekniska loggar:** finns hos Supabase. På Free-planen sparas API- och databasloggarna i 1 dag och inloggningstjänstens händelselogg i 24 timmar. IP-adressen och user agent för din inloggning sparas tills du loggar ut eller raderar kontot. Hur länge Supabases egna systemloggar sparas bestämmer Supabase.
 - **Lokala uppgifter på telefonen:**
   - inloggningssessionen: tills du loggar ut (när du raderar kontot loggas du också ut);
@@ -358,7 +358,7 @@ Emails you send us, the invitation to the test and your answer to the question a
 - **Source:** you, and Apple for the data from TestFlight.
 - **Purpose:** to reply to you, fix problems the test shows, and be able to show who consented to the usage signal (Art. 7(1)).
 - **Legal basis:** legitimate interest (Art. 6(1)(f)).
-- **Retention:** emails until the matter is resolved. We keep the invitation and your answer until the signals are deleted, by 2027-01-31 at the latest. When the test ends we delete the feedback and crash reports in App Store Connect and remove the testers from TestFlight, by 2027-01-31 at the latest.
+- **Retention:** emails until the matter is resolved. We delete our copy of the invitation and your answer once the signals are deleted, by 2027-01-31 at the latest. When the test ends we delete the testers' feedback in App Store Connect and remove the testers from TestFlight, by 2027-01-31 at the latest. Crash reports produced by Apple are kept by Apple under its own terms.
 
 ### Technical data
 
@@ -442,7 +442,7 @@ You can read the addenda on [Supabase’s site](https://supabase.com/legal/custo
 - **Account, profile, body details, favourites, meal log and scan counts:** until you delete the account. Deleting the account removes all of these from the database immediately. The Supabase plan we use (Free) has no automatic database backups.
 - **Meal-scan photos:** not stored by us. According to Anthropic, inputs and outputs of its API are deleted automatically within 30 days. If a request is flagged as violating Anthropic’s usage policy, it can be kept for up to 2 years and its safety classification for up to 7 years, and Anthropic may keep data longer where the law requires it.
 - **Usage signal:** when the test ends we stop collecting it and delete all of it, as soon as the result is written down and by 2027-01-31 at the latest. Deleting your account does not affect it.
-- **Contact with us and the test:** emails until the matter is resolved. The invitation and your answer about the usage signal until the signals are deleted, by 2027-01-31 at the latest. We delete the feedback and crash reports in App Store Connect, and remove the testers from TestFlight, when the test ends and by 2027-01-31 at the latest.
+- **Contact with us and the test:** emails until the matter is resolved. Our copy of the invitation and your answer about the usage signal until the signals are deleted, by 2027-01-31 at the latest. We delete the testers' feedback in App Store Connect, and remove the testers from TestFlight, when the test ends and by 2027-01-31 at the latest. Crash reports produced by Apple are kept by Apple under its own terms.
 - **Technical logs:** kept by Supabase. On the Free plan, the API and database logs are kept for 1 day and the sign-in service’s event log for 24 hours. The IP address and user agent of your sign-in are kept until you sign out or delete the account. Supabase decides how long it keeps its own system logs.
 - **Local data on your phone:**
   - the sign-in session: until you sign out (deleting the account also signs you out);
